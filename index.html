@@ -1,0 +1,1603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Evergreen General Hospital — compassionate, full-service medical care for every stage of life." />
+  <title>Evergreen General Hospital | Caring for Our Community</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --color-primary: #4A7C6F;
+      --color-primary-dark: #3d665c;
+      --color-cream: #FAF7F2;
+      --color-accent: #C8974A;
+      --color-accent-hover: #b8893f;
+      --color-text: #1C1C1C;
+      --color-white: #FFFFFF;
+      --color-muted: #5c5c5c;
+      --color-emergency: #c41e3a;
+      --font-heading: "Lora", Georgia, serif;
+      --font-body: "DM Sans", system-ui, sans-serif;
+      --shadow-soft: 0 4px 24px rgba(28, 28, 28, 0.08);
+      --shadow-lift: 0 12px 40px rgba(74, 124, 111, 0.15);
+      --radius: 12px;
+      --radius-lg: 20px;
+      --nav-height: 72px;
+      --transition: 0.25s ease;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--color-text);
+      background: var(--color-cream);
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    a {
+      color: var(--color-primary);
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+
+    a:hover {
+      color: var(--color-primary-dark);
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-heading);
+      font-weight: 600;
+      line-height:1.25;
+      margin: 0 0 0.5em;
+    }
+
+    h1 { font-size: clamp(2rem, 5vw, 3.25rem); }
+    h2 { font-size: clamp(1.75rem, 4vw, 2.5rem); }
+    h3 { font-size: clamp(1.15rem, 2.5vw, 1.35rem); }
+
+    p { margin: 0 0 1em; }
+
+    .container {
+      width: min(100% - 2rem, 1200px);
+      margin-inline: auto;
+    }
+
+    .section {
+      padding: clamp(3rem, 6vw, 5rem) 0;
+      position: relative;
+    }
+
+    .section--white { background: var(--color-white); }
+    .section--cream { background: var(--color-cream); }
+
+    .section-intro {
+      max-width: 640px;
+      margin-bottom: 2.5rem;
+      color: var(--color-muted);
+      font-size: 1.05rem;
+    }
+
+    .eyebrow {
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-primary);
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+
+    /* Section rhythm (no wave SVGs) */
+    main > .section:not(#services) {
+      border-top: 1px solid rgba(74, 124, 111, 0.12);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.5rem;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 600;
+      border-radius: 999px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform var(--transition), box-shadow var(--transition), background var(--transition), border-color var(--transition), color var(--transition);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn--gold {
+      background: var(--color-accent);
+      color: var(--color-white);
+      border-color: var(--color-accent);
+    }
+
+    .btn--gold:hover {
+      background: var(--color-accent-hover);
+      border-color: var(--color-accent-hover);
+      color: var(--color-white);
+      box-shadow: 0 6px 20px rgba(200, 151, 74, 0.35);
+    }
+
+    .btn--outline {
+      background: transparent;
+      color: var(--color-white);
+      border-color: rgba(255, 255, 255, 0.85);
+    }
+
+    .btn--outline:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--color-white);
+    }
+
+    .btn--primary {
+      background: var(--color-primary);
+      color: var(--color-white);
+      border-color: var(--color-primary);
+    }
+
+    .btn--primary:hover {
+      background: var(--color-primary-dark);
+      border-color: var(--color-primary-dark);
+      color: var(--color-white);
+    }
+
+    /* Navbar */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      height: var(--nav-height);
+      transition: background var(--transition), box-shadow var(--transition);
+    }
+
+    .site-header.is-scrolled {
+      background: var(--color-cream);
+      box-shadow: 0 4px 20px rgba(28, 28, 28, 0.08);
+    }
+
+    .site-header__inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      width: min(100% - 2rem, 1200px);
+      margin-inline: auto;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--color-text);
+    }
+
+    .logo svg {
+      flex-shrink: 0;
+    }
+
+    .logo:hover {
+      color: var(--color-primary);
+    }
+
+    .nav-desktop {
+      display: none;
+      align-items: center;
+      gap: 1.75rem;
+    }
+
+    .nav-desktop a {
+      font-weight: 500;
+      font-size: 0.9rem;
+      color: var(--color-text);
+    }
+
+    .nav-desktop a:hover {
+      color: var(--color-primary);
+    }
+
+    .emergency-call {
+      display: none;
+      align-items: center;
+      gap: 0.45rem;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--color-emergency);
+      white-space: nowrap;
+    }
+
+    .emergency-call svg {
+      flex-shrink: 0;
+    }
+
+    .emergency-call:hover {
+      color: #a01830;
+    }
+
+    .nav-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      color: var(--color-text);
+      border-radius: 8px;
+      transition: background var(--transition);
+    }
+
+    .nav-toggle:hover {
+      background: rgba(74, 124, 111, 0.12);
+    }
+
+    .nav-toggle__bars {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .nav-toggle__bars span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: currentColor;
+      border-radius: 1px;
+      transition: transform var(--transition), opacity var(--transition);
+    }
+
+    .nav-toggle[aria-expanded="true"] .nav-toggle__bars span:nth-child(1) {
+      transform: translateY(8px) rotate(45deg);
+    }
+
+    .nav-toggle[aria-expanded="true"] .nav-toggle__bars span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .nav-toggle[aria-expanded="true"] .nav-toggle__bars span:nth-child(3) {
+      transform: translateY(-8px) rotate(-45deg);
+    }
+
+    .mobile-nav {
+      position: fixed;
+      inset: 0;
+      top: var(--nav-height);
+      background: var(--color-cream);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      transform: translateY(-100%);
+      opacity: 0;
+      visibility: hidden;
+      transition: transform 0.35s ease, opacity 0.35s ease, visibility 0.35s;
+      z-index: 999;
+      overflow-y: auto;
+      box-shadow: inset 0 8px 16px rgba(28, 28, 28, 0.06);
+    }
+
+    .mobile-nav.is-open {
+      transform: translateY(0);
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .mobile-nav a {
+      display: block;
+      padding: 1rem 0.75rem;
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: var(--color-text);
+      border-bottom: 1px solid rgba(74, 124, 111, 0.15);
+    }
+
+    .mobile-emergency {
+      margin-top: 1rem;
+      padding: 1rem;
+      background: rgba(196, 30, 58, 0.08);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 700;
+      color: var(--color-emergency);
+    }
+
+    @media (min-width: 960px) {
+      .nav-desktop,
+      .emergency-call {
+        display: flex;
+      }
+      .nav-toggle {
+        display: none;
+      }
+      .mobile-nav {
+        display: none;
+      }
+    }
+
+    /* Hero */
+    .hero {
+      padding-top: calc(var(--nav-height) + clamp(2.5rem, 8vw, 5rem));
+      padding-bottom: clamp(4rem, 10vw, 7rem);
+      background: linear-gradient(165deg, #5a9182 0%, var(--color-primary) 45%, #3d665c 100%);
+      color: var(--color-white);
+      position: relative;
+      overflow: hidden;
+      border-radius: 0 0 clamp(1.75rem, 5vw, 3.25rem) clamp(1.75rem, 5vw, 3.25rem);
+      margin-bottom: clamp(0.5rem, 2vw, 1.25rem);
+      box-shadow: 0 12px 40px rgba(45, 74, 66, 0.18);
+    }
+
+    .hero__content {
+      position: relative;
+      z-index: 2;
+      max-width: 720px;
+    }
+
+    .hero h1 {
+      color: var(--color-white);
+      margin-bottom: 0.75rem;
+    }
+
+    .hero__sub {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      opacity: 0.95;
+      margin-bottom: 2rem;
+      line-height: 1.7;
+    }
+
+    .hero__ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .trust-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: clamp(1rem, 3vw, 2rem);
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .trust-bar__item {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      opacity: 0.95;
+    }
+
+    .trust-bar__item svg {
+      flex-shrink: 0;
+      opacity: 0.9;
+    }
+
+    /* Reveal animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Services grid */
+    .services-grid {
+      display: grid;
+      gap: 1.5rem;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 600px) {
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .services-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .service-card {
+      background: var(--color-white);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-soft);
+      border-top: 4px solid var(--color-primary);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lift);
+    }
+
+    .service-card__icon {
+      width: 48px;
+      height: 48px;
+      margin-bottom: 1rem;
+      color: var(--color-primary);
+    }
+
+    .service-card h3 {
+      margin-bottom: 0.65rem;
+      color: var(--color-text);
+    }
+
+    .service-card p {
+      font-size: 0.95rem;
+      color: var(--color-muted);
+      margin-bottom: 1rem;
+    }
+
+    .service-card__link {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--color-accent);
+    }
+
+    .service-card__link:hover {
+      color: var(--color-accent-hover);
+    }
+
+    /* Departments */
+    .dept-layout {
+      display: grid;
+      gap: 2rem;
+    }
+
+    @media (min-width: 900px) {
+      .dept-layout {
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+      }
+    }
+
+    .accordion {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      background: var(--color-white);
+    }
+
+    .accordion__item {
+      border-bottom: 1px solid rgba(74, 124, 111, 0.12);
+    }
+
+    .accordion__item:last-child {
+      border-bottom: none;
+    }
+
+    .accordion__trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.15rem 1.25rem;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 600;
+      text-align: left;
+      background: var(--color-white);
+      border: none;
+      cursor: pointer;
+      color: var(--color-text);
+      transition: background var(--transition);
+    }
+
+    .accordion__trigger:hover {
+      background: rgba(250, 247, 242, 0.8);
+    }
+
+    .accordion__trigger[aria-expanded="true"] {
+      background: rgba(74, 124, 111, 0.08);
+      color: var(--color-primary-dark);
+    }
+
+    .accordion__icon {
+      flex-shrink: 0;
+      transition: transform var(--transition);
+    }
+
+    .accordion__trigger[aria-expanded="true"] .accordion__icon {
+      transform: rotate(180deg);
+    }
+
+    .accordion__panel {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease;
+    }
+
+    .accordion__panel-inner {
+      padding: 0 1.25rem 1.15rem;
+      font-size: 0.95rem;
+      color: var(--color-muted);
+      line-height: 1.65;
+    }
+
+    .dept-aside {
+      background: linear-gradient(145deg, #e8f0ed 0%, #dce8e4 100%);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.75rem, 4vw, 2.5rem);
+      border: 1px solid rgba(74, 124, 111, 0.15);
+    }
+
+    .dept-aside blockquote {
+      margin: 0;
+      font-family: var(--font-heading);
+      font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+      font-style: italic;
+      color: var(--color-primary-dark);
+      line-height: 1.55;
+    }
+
+    /* Find a doctor */
+    .search-ui {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+      max-width: 640px;
+    }
+
+    .search-ui input {
+      flex: 1 1 200px;
+      padding: 0.9rem 1.1rem;
+      border: 2px solid rgba(74, 124, 111, 0.25);
+      border-radius: 999px;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      background: var(--color-white);
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .search-ui input:focus {
+      outline: none;
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px rgba(74, 124, 111, 0.2);
+    }
+
+    .doctor-grid {
+      display: grid;
+      gap: 1.5rem;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 640px) {
+      .doctor-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .doctor-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .doctor-card {
+      background: var(--color-white);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .doctor-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lift);
+    }
+
+    .doctor-card__avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      margin: 0 auto 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--color-white);
+    }
+
+    .doctor-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .doctor-card__spec {
+      font-size: 0.85rem;
+      color: var(--color-primary);
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .doctor-card .btn {
+      width: 100%;
+      padding: 0.65rem 1rem;
+      font-size: 0.85rem;
+    }
+
+    /* Patient info */
+    .info-grid {
+      display: grid;
+      gap: 1.5rem;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 640px) {
+      .info-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .info-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .info-tile {
+      background: var(--color-white);
+      padding: 1.5rem;
+      border-radius: var(--radius);
+      box-shadow: 0 2px 12px rgba(28, 28, 28, 0.06);
+      border: 1px solid rgba(74, 124, 111, 0.1);
+      transition: box-shadow var(--transition);
+    }
+
+    .info-tile:hover {
+      box-shadow: var(--shadow-soft);
+    }
+
+    .info-tile__icon {
+      width: 40px;
+      height: 40px;
+      color: var(--color-primary);
+      margin-bottom: 0.75rem;
+    }
+
+    .info-tile h3 {
+      margin-bottom: 0.5rem;
+    }
+
+    .info-tile p {
+      font-size: 0.95rem;
+      color: var(--color-muted);
+      margin: 0;
+    }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    @media (min-width: 900px) {
+      .about-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .about-visual {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      min-height: 280px;
+      background: linear-gradient(135deg, var(--color-primary) 0%, #2d4a42 100%);
+      position: relative;
+    }
+
+    .about-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      min-height: 280px;
+    }
+
+    .pillars {
+      display: grid;
+      gap: 1.25rem;
+      margin-top: 2rem;
+    }
+
+    @media (min-width: 640px) {
+      .pillars {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .pillar {
+      text-align: center;
+      padding: 1.25rem;
+      background: var(--color-white);
+      border-radius: var(--radius);
+      border: 1px solid rgba(74, 124, 111, 0.12);
+    }
+
+    .pillar svg {
+      width: 36px;
+      height: 36px;
+      color: var(--color-accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .pillar h4 {
+      font-family: var(--font-heading);
+      font-size: 1.1rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .pillar p {
+      font-size: 0.9rem;
+      color: var(--color-muted);
+      margin: 0;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: 1.75rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.45rem 1rem;
+      background: rgba(74, 124, 111, 0.12);
+      color: var(--color-primary-dark);
+      font-size: 0.8rem;
+      font-weight: 600;
+      border-radius: 999px;
+      border: 1px solid rgba(74, 124, 111, 0.2);
+    }
+
+    /* Testimonials */
+    .testimonial-grid {
+      display: grid;
+      gap: 1.5rem;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 768px) {
+      .testimonial-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .testimonial {
+      background: var(--color-white);
+      padding: 1.75rem;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(200, 151, 74, 0.2);
+    }
+
+    .testimonial__stars {
+      color: var(--color-accent);
+      letter-spacing: 2px;
+      margin-bottom: 0.75rem;
+      font-size: 0.95rem;
+    }
+
+    .testimonial__quote {
+      font-style: italic;
+      color: var(--color-text);
+      margin-bottom: 1rem;
+      font-size: 0.98rem;
+    }
+
+    .testimonial__meta {
+      font-size: 0.85rem;
+      color: var(--color-muted);
+    }
+
+    .testimonial__meta strong {
+      color: var(--color-text);
+    }
+
+    /* Contact */
+    .contact-layout {
+      display: grid;
+      gap: 2.5rem;
+    }
+
+    @media (min-width: 900px) {
+      .contact-layout {
+        grid-template-columns: 1.1fr 0.9fr;
+      }
+    }
+
+    .form-group {
+      margin-bottom: 1.1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 2px solid rgba(74, 124, 111, 0.2);
+      border-radius: var(--radius);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      background: var(--color-white);
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .form-group textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px rgba(74, 124, 111, 0.15);
+    }
+
+    .map-placeholder {
+      height: 220px;
+      border-radius: var(--radius);
+      background: linear-gradient(160deg, var(--color-primary) 0%, #2d4a42 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 255, 255, 0.9);
+      font-weight: 600;
+      margin-top: 1rem;
+      border: 2px solid rgba(74, 124, 111, 0.3);
+    }
+
+    .contact-block p {
+      margin-bottom: 0.5rem;
+    }
+
+    .contact-block a {
+      font-weight: 600;
+    }
+
+    .contact-disclaimer {
+      margin-top: 1.25rem;
+      font-size: 0.9rem;
+      color: var(--color-muted);
+      padding: 1rem;
+      background: rgba(196, 30, 58, 0.06);
+      border-radius: var(--radius);
+      border-left: 4px solid var(--color-emergency);
+    }
+
+    /* Footer */
+    .site-footer {
+      background: #2a3f3a;
+      color: rgba(255, 255, 255, 0.88);
+      padding: 3rem 0 0;
+    }
+
+    .site-footer a {
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .site-footer a:hover {
+      color: var(--color-white);
+    }
+
+    .footer-top {
+      display: grid;
+      gap: 2rem;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    @media (min-width: 768px) {
+      .footer-top {
+        grid-template-columns: 1.2fr repeat(4, 1fr);
+      }
+    }
+
+    .footer-brand .logo {
+      color: var(--color-white);
+      margin-bottom: 0.75rem;
+    }
+
+    .footer-brand .tagline {
+      font-size: 0.95rem;
+      opacity: 0.85;
+      max-width: 280px;
+      margin: 0;
+    }
+
+    .footer-col h4 {
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      margin-bottom: 1rem;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .footer-col li {
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-col a {
+      font-size: 0.9rem;
+    }
+
+    .footer-bottom {
+      padding: 1.25rem 0;
+      text-align: center;
+      font-size: 0.8rem;
+      opacity: 0.75;
+    }
+
+    .footer-bottom p {
+      margin: 0.35rem 0;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 1rem;
+      background: var(--color-primary);
+      color: var(--color-white);
+      padding: 0.5rem 1rem;
+      z-index: 2000;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    .skip-link:focus {
+      top: 1rem;
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    body.nav-open {
+      overflow: hidden;
+    }
+
+    section[id] {
+      scroll-margin-top: calc(var(--nav-height) + 1rem);
+    }
+
+    .hero {
+      scroll-margin-top: 0;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="site-header__inner">
+      <a class="logo" href="#top" aria-label="Evergreen General Hospital home">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="16" cy="16" r="15" fill="#4A7C6F" opacity="0.2"/>
+          <path d="M16 6v20M10 12h12M10 20h8" stroke="#4A7C6F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M22 8c2 1 4 3 4 6s-2 5-4 6" stroke="#C8974A" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.9"/>
+        </svg>
+        Evergreen General
+      </a>
+      <nav class="nav-desktop" aria-label="Primary">
+        <a href="#services">Services</a>
+        <a href="#departments">Departments</a>
+        <a href="#patient-info">Patient Info</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="emergency-call" href="tel:+13045550192" aria-label="Emergency phone">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Emergency: (304) 555-0192
+      </a>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+        <span class="nav-toggle__bars" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobile-nav" role="dialog" aria-modal="true" aria-label="Mobile navigation" aria-hidden="true">
+    <a href="#services">Services</a>
+    <a href="#departments">Departments</a>
+    <a href="#patient-info">Patient Info</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+    <div class="mobile-emergency">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      <a href="tel:+13045550192">Emergency: (304) 555-0192</a>
+    </div>
+  </div>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="container hero__content">
+        <h1>Exceptional Care, Close to Home.</h1>
+        <p class="hero__sub">Evergreen General Hospital provides compassionate, full-service medical care for every stage of life.</p>
+        <div class="hero__ctas">
+          <a class="btn btn--gold" href="#find-doctor">Find a Doctor</a>
+          <a class="btn btn--outline" href="#services">Our Services</a>
+        </div>
+        <div class="trust-bar">
+          <div class="trust-bar__item">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            500+ Physicians
+          </div>
+          <div class="trust-bar__item">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            24/7 Emergency Care
+          </div>
+          <div class="trust-bar__item">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Accredited Since 1974
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--cream" id="services">
+      <div class="container">
+        <span class="eyebrow reveal">What we offer</span>
+        <h2 class="reveal">Our Services</h2>
+        <p class="section-intro reveal">From routine checkups to complex procedures, we're equipped to care for the whole family.</p>
+        <div class="services-grid">
+          <article class="service-card reveal">
+            <svg class="service-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4M10 10h4"/></svg>
+            <h3>Emergency &amp; Trauma Care</h3>
+            <p>Our emergency department is staffed around the clock with board-certified physicians and rapid-response teams. We stabilize critical injuries and illnesses with advanced diagnostics and coordinated specialty support.</p>
+            <a class="service-card__link" href="#contact">Learn More →</a>
+          </article>
+          <article class="service-card reveal">
+            <svg class="service-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            <h3>Cardiology &amp; Heart Health</h3>
+            <p>Comprehensive heart and vascular care—from prevention and imaging to interventional procedures and cardiac rehab. Your care plan is tailored to your history, lifestyle, and long-term goals.</p>
+            <a class="service-card__link" href="#contact">Learn More →</a>
+          </article>
+          <article class="service-card reveal">
+            <svg class="service-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            <h3>Oncology &amp; Cancer Care</h3>
+            <p>Multidisciplinary cancer care combines medical oncology, radiation, and supportive services in one compassionate program. Nurse navigators help you understand each step of treatment and recovery.</p>
+            <a class="service-card__link" href="#contact">Learn More →</a>
+          </article>
+          <article class="service-card reveal">
+            <svg class="service-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/><circle cx="12" cy="12" r="4"/></svg>
+            <h3>Women's Health &amp; Maternity</h3>
+            <p>From well-woman visits and family planning to labor, delivery, and postpartum support, our teams honor your choices with evidence-based care. Private suites and lactation support help you feel at ease.</p>
+            <a class="service-card__link" href="#contact">Learn More →</a>
+          </article>
+          <article class="service-card reveal">
+            <svg class="service-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M12 6v6l4 2"/></svg>
+            <h3>Orthopedics &amp; Sports Medicine</h3>
+            <p>Expert treatment for joints, spine, and sports-related injuries—including minimally invasive surgery and tailored physical therapy. We help you return to work, play, and daily life with confidence.</p>
+            <a class="service-card__link" href="#contact">Learn More →</a>
+          </article>
+          <article class="service-card reveal">
+            <svg class="service-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            <h3>Pediatric Care</h3>
+            <p>Child-friendly clinics and inpatient care designed for growing bodies and worried parents. Developmental screenings, immunizations, and specialty referrals keep kids healthy at every age.</p>
+            <a class="service-card__link" href="#contact">Learn More →</a>
+          </article>
+          <article class="service-card reveal">
+            <svg class="service-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44L2.5 13.5a2.5 2.5 0 0 1 0-3L7.04 2.06A2.5 2.5 0 0 1 9.5 2z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44L21.5 13.5a2.5 2.5 0 0 0 0-3L16.96 2.06A2.5 2.5 0 0 0 14.5 2z"/></svg>
+            <h3>Neurology &amp; Brain Health</h3>
+            <p>Evaluation and treatment for stroke, seizures, headaches, memory disorders, and movement conditions. Advanced imaging and rehabilitation partnerships support recovery and independence.</p>
+            <a class="service-card__link" href="#contact">Learn More →</a>
+          </article>
+          <article class="service-card reveal">
+            <svg class="service-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><line x1="12" y1="12" x2="12" y2="12"/></svg>
+            <h3>Surgery &amp; Surgical Services</h3>
+            <p>Skilled surgeons across general, robotic, and specialty procedures with dedicated pre-op education and post-op follow-up. Our operating suites meet the highest safety and infection-control standards.</p>
+            <a class="service-card__link" href="#contact">Learn More →</a>
+          </article>
+          <article class="service-card reveal">
+            <svg class="service-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23"/><path d="M12 12v9"/></svg>
+            <h3>Mental Health &amp; Behavioral Services</h3>
+            <p>Confidential outpatient therapy, psychiatric consultation, and crisis resources integrated with your medical care. We treat the whole person with dignity, privacy, and evidence-based approaches.</p>
+            <a class="service-card__link" href="#contact">Learn More →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--white" id="departments">
+      <div class="container">
+        <span class="eyebrow reveal">Clinical depth</span>
+        <h2 class="reveal">Departments &amp; Specialties</h2>
+        <p class="section-intro reveal">Explore our clinical areas and how they connect across inpatient and outpatient settings.</p>
+        <div class="dept-layout">
+          <div class="accordion reveal" id="dept-accordion">
+            <div class="accordion__item">
+              <button type="button" class="accordion__trigger" id="acc-btn-1" aria-expanded="false" aria-controls="acc-panel-1">
+                Internal Medicine
+                <svg class="accordion__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+              <div class="accordion__panel" id="acc-panel-1" role="region" aria-labelledby="acc-btn-1">
+                <div class="accordion__panel-inner">Adult primary and specialty internal medicine for complex chronic conditions, preventive care, and hospitalist coordination when you need an inpatient stay.</div>
+              </div>
+            </div>
+            <div class="accordion__item">
+              <button type="button" class="accordion__trigger" id="acc-btn-2" aria-expanded="false" aria-controls="acc-panel-2">
+                Family Medicine
+                <svg class="accordion__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+              <div class="accordion__panel" id="acc-panel-2" role="region" aria-labelledby="acc-btn-2">
+                <div class="accordion__panel-inner">Care for every member of the family—from infants to seniors—with same-day visits, chronic disease management, and seamless referrals when specialty care is needed.</div>
+              </div>
+            </div>
+            <div class="accordion__item">
+              <button type="button" class="accordion__trigger" id="acc-btn-3" aria-expanded="false" aria-controls="acc-panel-3">
+                Radiology
+                <svg class="accordion__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+              <div class="accordion__panel" id="acc-panel-3" role="region" aria-labelledby="acc-btn-3">
+                <div class="accordion__panel-inner">MRI, CT, ultrasound, mammography, and interventional imaging with subspecialty reads and rapid results for emergency and outpatient providers.</div>
+              </div>
+            </div>
+            <div class="accordion__item">
+              <button type="button" class="accordion__trigger" id="acc-btn-4" aria-expanded="false" aria-controls="acc-panel-4">
+                Laboratory &amp; Pathology
+                <svg class="accordion__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+              <div class="accordion__panel" id="acc-panel-4" role="region" aria-labelledby="acc-btn-4">
+                <div class="accordion__panel-inner">Full-service clinical labs and pathology supporting accurate diagnosis, surgical margins, and oncology staging with strict quality controls.</div>
+              </div>
+            </div>
+            <div class="accordion__item">
+              <button type="button" class="accordion__trigger" id="acc-btn-5" aria-expanded="false" aria-controls="acc-panel-5">
+                Physical Therapy &amp; Rehab
+                <svg class="accordion__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+              <div class="accordion__panel" id="acc-panel-5" role="region" aria-labelledby="acc-btn-5">
+                <div class="accordion__panel-inner">Inpatient and outpatient rehabilitation to restore mobility, strength, and function after surgery, injury, or neurological events.</div>
+              </div>
+            </div>
+            <div class="accordion__item">
+              <button type="button" class="accordion__trigger" id="acc-btn-6" aria-expanded="false" aria-controls="acc-panel-6">
+                Pharmacy
+                <svg class="accordion__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+              <div class="accordion__panel" id="acc-panel-6" role="region" aria-labelledby="acc-btn-6">
+                <div class="accordion__panel-inner">24/7 inpatient pharmacy services, medication counseling, and discharge planning to help you understand dosing, interactions, and affordability options.</div>
+              </div>
+            </div>
+            <div class="accordion__item">
+              <button type="button" class="accordion__trigger" id="acc-btn-7" aria-expanded="false" aria-controls="acc-panel-7">
+                ICU &amp; Critical Care
+                <svg class="accordion__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+              <div class="accordion__panel" id="acc-panel-7" role="region" aria-labelledby="acc-btn-7">
+                <div class="accordion__panel-inner">Intensivist-led critical care with advanced monitoring, respiratory support, and family communication during the most serious illnesses and recoveries.</div>
+              </div>
+            </div>
+            <div class="accordion__item">
+              <button type="button" class="accordion__trigger" id="acc-btn-8" aria-expanded="false" aria-controls="acc-panel-8">
+                Outpatient Clinic
+                <svg class="accordion__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+              <div class="accordion__panel" id="acc-panel-8" role="region" aria-labelledby="acc-btn-8">
+                <div class="accordion__panel-inner">Convenient specialty and follow-up visits with coordinated scheduling, parking, and access to on-site lab and imaging when your provider orders tests.</div>
+              </div>
+            </div>
+          </div>
+          <aside class="dept-aside reveal">
+            <blockquote>“Our multidisciplinary teams work together to ensure you receive the most complete care possible.”</blockquote>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--white" id="find-doctor">
+      <div class="container">
+        <span class="eyebrow reveal">Care team</span>
+        <h2 class="reveal">Find a Doctor</h2>
+        <p class="section-intro reveal">Search by name or specialty to explore providers accepting new patients. This demo shows sample profiles only.</p>
+        <div class="search-ui reveal">
+          <label class="visually-hidden" for="doctor-search">Name or specialty</label>
+          <input type="search" id="doctor-search" name="doctor-search" placeholder="Name or specialty" autocomplete="off" />
+          <button type="button" class="btn btn--gold">Search</button>
+        </div>
+        <div class="doctor-grid">
+          <article class="doctor-card reveal">
+            <div class="doctor-card__avatar" style="background:#4A7C6F;">SM</div>
+            <h3>Dr. Sarah Mitchell</h3>
+            <p class="doctor-card__spec">Family Medicine</p>
+            <button type="button" class="btn btn--primary">Book Appointment</button>
+          </article>
+          <article class="doctor-card reveal">
+            <div class="doctor-card__avatar" style="background:#5a9182;">JC</div>
+            <h3>Dr. James Chen</h3>
+            <p class="doctor-card__spec">Cardiology</p>
+            <button type="button" class="btn btn--primary">Book Appointment</button>
+          </article>
+          <article class="doctor-card reveal">
+            <div class="doctor-card__avatar" style="background:#C8974A;color:#fff;">ER</div>
+            <h3>Dr. Elena Ruiz</h3>
+            <p class="doctor-card__spec">Obstetrics &amp; Gynecology</p>
+            <button type="button" class="btn btn--primary">Book Appointment</button>
+          </article>
+          <article class="doctor-card reveal">
+            <div class="doctor-card__avatar" style="background:#3d665c;">DK</div>
+            <h3>Dr. David Okonkwo</h3>
+            <p class="doctor-card__spec">Orthopedic Surgery</p>
+            <button type="button" class="btn btn--primary">Book Appointment</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--cream" id="patient-info">
+      <div class="container">
+        <span class="eyebrow reveal">Resources</span>
+        <h2 class="reveal">Patient Information</h2>
+        <p class="section-intro reveal">Everything you need to prepare for your visit, understand your rights, and navigate billing with clarity.</p>
+        <div class="info-grid">
+          <div class="info-tile reveal">
+            <svg class="info-tile__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            <h3>Admissions Process</h3>
+            <p>Learn what to bring for an inpatient stay, how pre-admission testing works, and what to expect on the day of arrival.</p>
+          </div>
+          <div class="info-tile reveal">
+            <svg class="info-tile__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+            <h3>Insurance &amp; Billing</h3>
+            <p>We accept most major plans and offer financial counseling, payment plans, and estimates for common procedures.</p>
+          </div>
+          <div class="info-tile reveal">
+            <svg class="info-tile__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            <h3>Visiting Hours</h3>
+            <p>Guidelines for general floors, ICU, maternity, and pediatric units—designed to balance healing rest with family connection.</p>
+          </div>
+          <div class="info-tile reveal">
+            <svg class="info-tile__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <h3>Patient Rights</h3>
+            <p>Your rights to privacy, informed consent, advance directives, and respectful care—plus how to share feedback or concerns.</p>
+          </div>
+          <div class="info-tile reveal">
+            <svg class="info-tile__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            <h3>Medical Records</h3>
+            <p>Request copies of your chart, connect to our patient portal, and learn how quickly records can be released to you or your providers.</p>
+          </div>
+          <div class="info-tile reveal">
+            <svg class="info-tile__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            <h3>Preparing for Surgery</h3>
+            <p>Fasting instructions, medication holds, what to pack, and who to call if your condition changes before the procedure.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--white" id="about">
+      <div class="container">
+        <span class="eyebrow reveal">Who we are</span>
+        <h2 class="reveal">Our Mission</h2>
+        <div class="about-grid">
+          <div class="reveal">
+            <p>Evergreen General Hospital exists to deliver high-quality, equitable care rooted in listening—so every patient feels seen, informed, and supported. For more than fifty years, neighbors have trusted us with their most important moments, and we honor that trust with continuous improvement and investment in our people and facilities.</p>
+            <div class="pillars">
+              <div class="pillar">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                <h4>Compassion</h4>
+                <p>We meet anxiety with patience and clarity, knowing kindness is part of healing.</p>
+              </div>
+              <div class="pillar">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <h4>Excellence</h4>
+                <p>Evidence-based protocols, specialty depth, and a culture of safety guide every decision.</p>
+              </div>
+              <div class="pillar">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                <h4>Community</h4>
+                <p>We partner with schools, employers, and nonprofits to keep care accessible close to home.</p>
+              </div>
+            </div>
+            <div class="badges">
+              <span class="badge">Joint Commission Accredited</span>
+              <span class="badge">Magnet Recognized</span>
+              <span class="badge">Chest Pain Center Certified</span>
+            </div>
+          </div>
+          <div class="about-visual reveal">
+            <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=800&q=80" alt="Bright, welcoming hospital atrium with natural light and greenery" width="800" height="600" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--cream" id="testimonials">
+      <div class="container">
+        <span class="eyebrow reveal">Stories</span>
+        <h2 class="reveal">What Our Patients Say</h2>
+        <div class="testimonial-grid">
+          <blockquote class="testimonial reveal">
+            <div class="testimonial__stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p class="testimonial__quote">“From the ER to cardiology follow-up, every team communicated with us. We never felt rushed.”</p>
+            <footer class="testimonial__meta"><strong>Michael R.</strong> — Emergency &amp; Heart Care</footer>
+          </blockquote>
+          <blockquote class="testimonial reveal">
+            <div class="testimonial__stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p class="testimonial__quote">“The maternity nurses remembered our names and checked in on us after we went home. That meant everything.”</p>
+            <footer class="testimonial__meta"><strong>Jennifer L.</strong> — Women's Health &amp; Maternity</footer>
+          </blockquote>
+          <blockquote class="testimonial reveal">
+            <div class="testimonial__stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p class="testimonial__quote">“Physical therapy after my knee surgery was structured and encouraging—I’m back to hiking with my grandkids.”</p>
+            <footer class="testimonial__meta"><strong>Robert T.</strong> — Orthopedics &amp; Rehab</footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--white" id="contact">
+      <div class="container">
+        <span class="eyebrow reveal">Reach us</span>
+        <h2 class="reveal">Contact &amp; Location</h2>
+        <div class="contact-layout">
+          <div class="reveal">
+            <form class="contact-form" action="#" method="get" aria-label="Contact form (demo only)">
+              <div class="form-group">
+                <label for="contact-name">Name</label>
+                <input type="text" id="contact-name" name="name" autocomplete="name" />
+              </div>
+              <div class="form-group">
+                <label for="contact-phone">Phone</label>
+                <input type="tel" id="contact-phone" name="phone" autocomplete="tel" />
+              </div>
+              <div class="form-group">
+                <label for="contact-email">Email</label>
+                <input type="email" id="contact-email" name="email" autocomplete="email" />
+              </div>
+              <div class="form-group">
+                <label for="contact-reason">Reason for Contact</label>
+                <select id="contact-reason" name="reason">
+                  <option value="">Select a topic</option>
+                  <option value="appointment">Appointment request</option>
+                  <option value="billing">Billing question</option>
+                  <option value="records">Medical records</option>
+                  <option value="feedback">Feedback</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="contact-message">Message</label>
+                <textarea id="contact-message" name="message"></textarea>
+              </div>
+              <button type="button" class="btn btn--gold">Submit Message</button>
+            </form>
+            <p class="contact-disclaimer">For medical emergencies, always call 911 or visit our Emergency Department directly.</p>
+          </div>
+          <div class="contact-block reveal">
+            <h3>Evergreen General Hospital</h3>
+            <p>1200 Evergreen Way<br />Charleston, WV 25301</p>
+            <p><strong>General:</strong> <a href="tel:+13045550100">(304) 555-0100</a></p>
+            <p><strong>Emergency:</strong> <a href="tel:+13045550192">(304) 555-0192</a></p>
+            <p><strong>Billing:</strong> <a href="tel:+13045550180">(304) 555-0180</a></p>
+            <div class="map-placeholder" role="img" aria-label="Map placeholder">Map Coming Soon</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-top">
+      <div class="footer-brand">
+        <a class="logo" href="#top">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="16" cy="16" r="15" fill="#C8974A" opacity="0.25"/>
+            <path d="M16 6v20M10 12h12M10 20h8" stroke="#C8974A" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+          Evergreen General
+        </a>
+        <p class="tagline">Caring for Our Community, Every Step of the Way.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Emergency Care</a></li>
+          <li><a href="#services">Heart &amp; Vascular</a></li>
+          <li><a href="#services">Cancer Care</a></li>
+          <li><a href="#services">Surgery</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Departments</h4>
+        <ul>
+          <li><a href="#departments">Internal Medicine</a></li>
+          <li><a href="#departments">Radiology</a></li>
+          <li><a href="#departments">ICU</a></li>
+          <li><a href="#departments">Outpatient Clinic</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Patient Info</h4>
+        <ul>
+          <li><a href="#patient-info">Admissions</a></li>
+          <li><a href="#patient-info">Insurance</a></li>
+          <li><a href="#patient-info">Visiting Hours</a></li>
+          <li><a href="#patient-info">Records</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>About &amp; Contact</h4>
+        <ul>
+          <li><a href="#about">Mission</a></li>
+          <li><a href="#find-doctor">Find a Doctor</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#testimonials">Testimonials</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2025 Evergreen General Hospital. This is a fictional site created for portfolio purposes.</p>
+      <p>Information on this page is illustrative and does not represent a real healthcare provider.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var header = document.getElementById("site-header");
+      var toggle = document.getElementById("nav-toggle");
+      var mobileNav = document.getElementById("mobile-nav");
+
+      function onScroll() {
+        if (window.scrollY > 24) {
+          header.classList.add("is-scrolled");
+        } else {
+          header.classList.remove("is-scrolled");
+        }
+      }
+
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+
+      function setNavOpen(open) {
+        toggle.setAttribute("aria-expanded", open ? "true" : "false");
+        toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        mobileNav.classList.toggle("is-open", open);
+        mobileNav.setAttribute("aria-hidden", open ? "false" : "true");
+        document.body.classList.toggle("nav-open", open);
+      }
+
+      toggle.addEventListener("click", function () {
+        var open = toggle.getAttribute("aria-expanded") === "true";
+        setNavOpen(!open);
+      });
+
+      mobileNav.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+          setNavOpen(false);
+        });
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
+          setNavOpen(false);
+          toggle.focus();
+        }
+      });
+
+      var revealEls = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window) {
+        var observer = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { root: null, rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
+        );
+        revealEls.forEach(function (el) {
+          observer.observe(el);
+        });
+      } else {
+        revealEls.forEach(function (el) {
+          el.classList.add("is-visible");
+        });
+      }
+
+      var accordion = document.getElementById("dept-accordion");
+      if (accordion) {
+        accordion.querySelectorAll(".accordion__trigger").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var expanded = btn.getAttribute("aria-expanded") === "true";
+            var panel = document.getElementById(btn.getAttribute("aria-controls"));
+            accordion.querySelectorAll(".accordion__trigger").forEach(function (other) {
+              if (other !== btn) {
+                other.setAttribute("aria-expanded", "false");
+                var p = document.getElementById(other.getAttribute("aria-controls"));
+                if (p) {
+                  p.style.maxHeight = null;
+                }
+              }
+            });
+            if (expanded) {
+              btn.setAttribute("aria-expanded", "false");
+              if (panel) panel.style.maxHeight = null;
+            } else {
+              btn.setAttribute("aria-expanded", "true");
+              if (panel) {
+                panel.style.maxHeight = panel.scrollHeight + "px";
+              }
+            }
+          });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
